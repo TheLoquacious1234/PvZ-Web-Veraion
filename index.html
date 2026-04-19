@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plants vs. Zombies — Web Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" width="1152" height="648"></canvas>
+
+    <div id="hud" class="hidden">
+      <div id="topBar">
+        <div id="profileChip">Profile: <span id="activeProfileName">—</span></div>
+        <div id="sunChip">☀ <span id="sunCount">0</span></div>
+        <div id="rowInfo">Level: <span id="levelLabel">—</span></div>
+      </div>
+      <div id="seedBank"></div>
+      <button id="shovelBtn" title="Shovel">🪏</button>
+      <div id="waveBox">Wave <span id="waveNumber">1</span>/<span id="waveTotal">1</span></div>
+      <div id="hugeWaveText" class="hidden">Huge wave of zombies approaching!</div>
+    </div>
+
+    <div id="overlay" class="screen visible">
+      <div id="startScreen" class="screenPanel">
+        <h1>Plants vs. Zombies</h1>
+        <p class="subtitle">Web Edition</p>
+        <div class="menuButtons">
+          <button id="adventureBtn">Adventure</button>
+          <button id="miniGamesBtn">Mini-games</button>
+          <button id="optionsBtn">Options</button>
+          <button id="changeProfileBtn">Change Profile</button>
+        </div>
+        <p id="startHint">Survive the lawn, collect sun, and stop the zombies.</p>
+      </div>
+
+      <div id="profileScreen" class="screenPanel hidden">
+        <h2>Who are you?</h2>
+        <p>Create or choose a profile to begin.</p>
+        <div id="profileList" class="profileList"></div>
+        <div class="row">
+          <input id="profileNameInput" type="text" maxlength="20" placeholder="New profile name" />
+          <button id="createProfileBtn">Create</button>
+        </div>
+        <button id="backFromProfileBtn">Back</button>
+      </div>
+
+      <div id="levelScreen" class="screenPanel hidden">
+        <h2>Adventure</h2>
+        <p>Select a level.</p>
+        <div id="levelGrid" class="levelGrid"></div>
+        <button id="backFromLevelBtn">Back</button>
+      </div>
+
+      <div id="seedScreen" class="screenPanel hidden">
+        <h2>Choose your seeds</h2>
+        <p>Select up to <span id="seedSlotLimitText">8</span> plants.</p>
+        <div id="seedChooser" class="seedChooser"></div>
+        <div class="row">
+          <button id="startLevelBtn">Start level</button>
+          <button id="cancelSeedBtn">Cancel</button>
+        </div>
+      </div>
+
+      <div id="messageScreen" class="screenPanel hidden">
+        <h2 id="messageTitle">Message</h2>
+        <p id="messageBody"></p>
+        <button id="messageOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="entities.js"></script>
+  <script src="levels.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

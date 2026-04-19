@@ -1,0 +1,62 @@
+:root {
+  --bg: #2e6f3b;
+  --panel: rgba(20, 24, 18, 0.92);
+  --accent: #ffd56b;
+  --text: #f5f0d8;
+  --shadow: rgba(0,0,0,.5);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; font-family: Arial, Helvetica, sans-serif; background: #10140f; color: var(--text); }
+#app { position: relative; width: 100%; height: 100%; }
+#gameCanvas { width: 100%; height: 100%; display: block; background: linear-gradient(#8fc97f, #609d4d 45%, #44763b); }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.hidden { display: none !important; }
+.visible { display: flex !important; }
+#overlay { position: absolute; inset: 0; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(10,14,8,.25), rgba(10,14,8,.72)); }
+.screenPanel {
+  width: min(92vw, 760px);
+  background: var(--panel);
+  border: 2px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 50px var(--shadow);
+  text-align: center;
+}
+.screenPanel h1, .screenPanel h2 { margin: 0 0 8px; letter-spacing: 1px; }
+.subtitle { margin-top: 0; opacity: .8; }
+.menuButtons, .row { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
+button, input {
+  font: inherit;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+button { background: var(--accent); color: #201500; cursor: pointer; font-weight: 700; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+button:hover { filter: brightness(1.05); }
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+input { min-width: 220px; background: rgba(255,255,255,.1); color: var(--text); border: 1px solid rgba(255,255,255,.18); }
+.profileList, .levelGrid, .seedChooser { display: grid; gap: 10px; margin: 16px 0; }
+.profileList { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.levelGrid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); max-height: 50vh; overflow: auto; padding-right: 6px; }
+.levelBtn, .profileBtn, .seedBtn { background: rgba(255,255,255,.12); color: var(--text); border: 1px solid rgba(255,255,255,.15); box-shadow: none; }
+.levelBtn.unlocked { background: rgba(255,213,107,.2); }
+.levelBtn.locked { opacity: .45; cursor: not-allowed; }
+.seedBtn.selected { outline: 3px solid #9ef08d; background: rgba(158,240,141,.2); }
+#topBar { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 12px; align-items: center; pointer-events: none; }
+#profileChip, #sunChip, #rowInfo { background: rgba(0,0,0,.42); border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 8px 14px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+#seedBank { position: absolute; top: 62px; left: 12px; display: flex; gap: 8px; flex-wrap: wrap; width: min(640px, 70vw); }
+.seedPacket {
+  width: 68px; height: 88px; border-radius: 12px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.18);
+  pointer-events: auto; cursor: pointer; position: relative; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+}
+.seedPacket.selected { outline: 3px solid #86ff9f; }
+.seedPacket.disabled { opacity: .45; filter: grayscale(.2); }
+.seedPacket .cooldownMask { position: absolute; inset: 0; background: rgba(0,0,0,.45); border-radius: 12px; transform-origin: bottom; }
+.seedPacket .seedName { font-size: 11px; line-height: 1.1; }
+.seedPacket .sunCost { font-size: 12px; font-weight: 700; }
+#shovelBtn { position: absolute; top: 62px; left: min(690px, 75vw); width: 68px; height: 88px; pointer-events: auto; }
+#waveBox { position: absolute; right: 14px; bottom: 16px; background: rgba(0,0,0,.42); border-radius: 999px; padding: 10px 14px; pointer-events: none; }
+#hugeWaveText {
+  position: absolute; top: 28%; left: 50%; transform: translateX(-50%);
+  font-size: clamp(20px, 3vw, 44px); font-weight: 900; color: #ff6b6b; text-shadow: 0 2px 0 #000, 0 0 16px rgba(255,0,0,.55);
+}
