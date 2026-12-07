@@ -172,11 +172,12 @@
   function renderSeedChooser() {
     if (!state.profile) return;
     const unlocked = state.profile.unlockedPlants || [];
-    const limit = state.profile.slotLimit || 8;
+    const limit = Math.min(state.level?.slotLimit || 8, state.profile.slotLimit || 8);
     els.seedChooser.innerHTML = '';
     const current = new Set(state.selectedSeeds);
     unlocked.forEach(name => {
       const data = PLANT_DATA[name];
+      if (!data) return;
       const btn = document.createElement('button');
       btn.className = `seedBtn ${current.has(name) ? 'selected' : ''}`;
       btn.innerHTML = `<strong>${name}</strong><br><small>${data.cost} sun</small>`;
@@ -199,7 +200,9 @@
     state.selectedLevel = id;
     const level = getLevel(id);
     state.level = level;
-    state.selectedSeeds = (state.profile.selectedSeeds && state.profile.selectedSeeds.length) ? [...state.profile.selectedSeeds] : [...(state.profile.unlockedPlants || [])].slice(0, level.slotLimit);
+    const unlocked = (state.profile.unlockedPlants || []).filter(name => PLANT_DATA[name]);
+    const saved = (state.profile.selectedSeeds || []).filter(name => unlocked.includes(name));
+    state.selectedSeeds = (saved.length ? saved : unlocked).slice(0, Math.min(level.slotLimit, state.profile.slotLimit || 8));
     els.seedSlotLimitText.textContent = Math.min(level.slotLimit, state.profile.slotLimit || 8);
     renderSeedChooser();
     showScreen('seedScreen');
@@ -244,6 +247,7 @@
     state.shovelMode = false;
     state.levelClearedAt = 0;
     state.lastSpawnedSun = 0;
+    Object.keys(seedCooldowns).forEach(type => { seedCooldowns[type] = 0; });
     for (let r = 0; r < state.rowCount; r++) {
       const y = rowCenter(r);
       const mower = new LawnMower(r, state.boardLeft - 42);
@@ -365,10 +369,11 @@
 
   function renderSeedBank() {
     if (!state.profile) return;
-    const selected = state.profile.selectedSeeds?.length ? state.profile.selectedSeeds : state.profile.unlockedPlants.slice(0, state.profile.slotLimit || 8);
+    const selected = (state.selectedSeeds.length ? state.selectedSeeds : (state.profile.selectedSeeds?.length ? state.profile.selectedSeeds : state.profile.unlockedPlants)).filter(type => PLANT_DATA[type]).slice(0, Math.min(state.level?.slotLimit || 8, state.profile.slotLimit || 8));
     els.seedBank.innerHTML = '';
     selected.forEach(type => {
       const data = PLANT_DATA[type];
+      if (!data) return;
       const btn = document.createElement('button');
       btn.className = 'seedPacket';
       btn.innerHTML = `<div class="seedName">${type}</div><div class="sunCost">${data.cost}</div><div class="cooldownMask"></div>`;
