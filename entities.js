@@ -426,7 +426,7 @@
       this.life -= dt;
       if (this.life <= 0) this.dead = true;
       this.x += this.speed * dt;
-      if (this.row < 0 || this.row >= game.rows) this.dead = true;
+      if (this.row < 0 || this.row >= game.rowCount) this.dead = true;
       const zombies = game.zombies.filter(z => !z.dead && z.row === this.row);
       for (const z of zombies) {
         if (Math.abs(z.x - this.x) < 18) {
