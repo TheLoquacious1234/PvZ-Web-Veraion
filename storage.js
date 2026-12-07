@@ -2,23 +2,31 @@
   const STORAGE_KEY = 'pvz_profiles_v1';
   const ACTIVE_KEY = 'pvz_active_profile_v1';
 
-  const DEFAULT_UNLOCKS = ['Peashooter', 'Sunflower', 'Wall-nut'];
+  const DEFAULT_UNLOCKS = ['Peashooter', 'Sunflower', 'WallNut'];
 
   function readProfiles() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.map(profile => ({
+        ...profile,
+        unlockedPlants: (Array.isArray(profile.unlockedPlants) ? profile.unlockedPlants : DEFAULT_UNLOCKS).map(name => name === 'Wall-nut' ? 'WallNut' : name),
+        selectedSeeds: (Array.isArray(profile.selectedSeeds) ? profile.selectedSeeds : DEFAULT_UNLOCKS).map(name => name === 'Wall-nut' ? 'WallNut' : name),
+        slotLimit: Number.isFinite(profile.slotLimit) ? profile.slotLimit : 8,
+        highestLevel: Number.isFinite(profile.highestLevel) ? profile.highestLevel : 1,
+      })) : [];
     } catch {
       return [];
     }
   }
 
   function writeProfiles(profiles) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles)); }
+    catch (error) { console.error('Unable to save PvZ profiles:', error); throw new Error('Profile storage is unavailable or full.'); }
   }
 
   function seedProfile(name) {
     return {
-      id: crypto.randomUUID(),
+      id: (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') ? globalThis.crypto.randomUUID() : `profile-${Date.now()}-${Math.random().toString(36).slice(2)}`,
       name,
       createdAt: Date.now(),
       highestLevel: 1,
